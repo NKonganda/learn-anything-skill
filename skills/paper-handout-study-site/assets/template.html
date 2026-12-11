@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>REPLACE: Short Site Name</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700&family=JetBrains+Mono:wght@400;500&family=Source+Sans+3:wght@400;500;600&display=swap">
+<style>
+/* Paper handout theme. One reading column, question cards before explanations, a skill map that fills from first-try answers. DO NOT change these tokens or fonts. */
+:root{--bg:#f5eedf;--surface:#fbf6ea;--ink:#4a372b;--muted:#736052;--line:#e0d3bd;--accent:#9a5238;--accent-soft:#f0dfd0;--key:#9a7420;--good:#527248;--good-soft:#dfe8d6;--bad:#a8524a;--bad-soft:#f1dcd6;--code:#ebe0c9;--display:"Archivo","Helvetica Neue",Arial,sans-serif;--body:"Source Sans 3","Segoe UI",system-ui,sans-serif;--mono:"JetBrains Mono",ui-monospace,Menlo,monospace}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#2a1f19;--surface:#35271f;--ink:#f3e9d8;--muted:#c2ae98;--line:#4c3a2e;--accent:#f0b08c;--accent-soft:#4a3226;--key:#e0b860;--good:#a9c49a;--good-soft:#36402c;--bad:#e59a8e;--bad-soft:#4d2a25;--code:#231913}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#2a1f19;--surface:#35271f;--ink:#f3e9d8;--muted:#c2ae98;--line:#4c3a2e;--accent:#f0b08c;--accent-soft:#4a3226;--key:#e0b860;--good:#a9c49a;--good-soft:#36402c;--bad:#e59a8e;--bad-soft:#4d2a25;--code:#231913}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 var(--body)}
+main{max-width:780px;margin:0 auto;padding:0 18px 80px;display:flex;flex-direction:column;gap:56px}
+h1,h2,h3{font-family:var(--display);line-height:1.15;text-wrap:balance;margin:0}
+h1{font-size:2.3rem}h2{font-size:1.7rem}h3{font-size:1.15rem;margin-top:8px}
+p{margin:0}a{color:var(--accent)}section{display:flex;flex-direction:column;gap:16px;scroll-margin-top:64px}
+code,pre{font-family:var(--mono);font-size:.86rem}code{background:var(--code);padding:1px 4px;border-radius:3px}
+pre{margin:0;padding:12px 14px;background:var(--code);border:1px solid var(--line);border-radius:6px;overflow-x:auto;line-height:1.5}pre code{background:none;padding:0}
+table{border-collapse:collapse;font:.84rem var(--mono)}th,td{border:1px solid var(--line);padding:5px 10px;text-align:left}th{background:var(--accent-soft);font-weight:500}
+.scroll{overflow-x:auto}.muted{color:var(--muted)}.k{text-decoration:underline;text-decoration-color:var(--key);text-decoration-thickness:2px;text-underline-offset:3px}
+button{font:inherit;color:inherit;cursor:pointer}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.fig{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:16px;display:flex;flex-direction:column;gap:10px}
+.fig figcaption,.cap{font-size:.9rem;color:var(--muted)}figure{margin:0}[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+nav{position:sticky;top:0;z-index:5;background:var(--surface);border-bottom:1px solid var(--line)}
+nav div{max-width:780px;margin:0 auto;padding:8px 18px;display:flex;gap:4px;overflow-x:auto}
+nav a{flex:none;padding:4px 10px;border-radius:5px;color:var(--ink);text-decoration:none;font-size:.92rem;font-weight:500}
+nav a:hover{background:var(--accent-soft)}
+</style>
+<!-- REPLACE: one link per section. Module links are numbered. -->
+<nav aria-label="Sections"><div>
+<a href="#map">Skill map</a><a href="#diag">Diagnostic</a><a href="#m1">1 First module</a><a href="#m2">2 Second module</a><a href="#final">Final check</a>
+</div></nav>
+
+<main>
+
+<style>
+header{padding-top:40px;display:flex;flex-direction:column;gap:18px}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.facts div{background:var(--surface);padding:12px 14px}.facts b{display:block;font-family:var(--display);font-size:1.05rem}.facts span{font-size:.88rem;color:var(--muted)}
+.scope{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.scope>div{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:14px}.scope ul{margin:6px 0 0;padding-left:18px}
+.out{border-left:4px solid var(--bad)!important}.in{border-left:4px solid var(--good)!important}
+.rules{margin:0;padding-left:20px}
+</style>
+<header>
+<p class="muted">REPLACE: course or subject, term</p>
+<h1>REPLACE: page heading</h1>
+<p>This guide asks before it tells. Each topic opens with a question you answer cold, gives a narrower question if you miss, and explains only after that. Your skill map fills in from first-try answers only.</p>
+<!-- OPTIONAL: logistics strip. Only real facts from the source material. Delete if there is no exam or deadline. -->
+<div class="facts">
+<div><b>REPLACE date</b><span>time</span></div>
+<div><b>REPLACE place</b><span>detail</span></div>
+<div><b>REPLACE format</b><span>detail</span></div>
+</div>
+<!-- OPTIONAL: scope. What is covered and what is explicitly excluded, from the source material. -->
+<div class="scope">
+<div class="in"><b>Covered</b><ul><li>REPLACE</li></ul></div>
+<div class="out"><b>Not covered</b><ul><li>REPLACE</li></ul></div>
+</div>
+<h3>How to use it</h3>
+<ol class="rules">
+<li>Take the diagnostic first, before reading anything.</li>
+<li>For "write it" questions, write on paper before you reveal.</li>
+<li>Grade yourself strictly. A partly right answer counts as a miss.</li>
+<li>Come back another day and run the final check without rereading.</li>
+</ol>
+</header>
+
+<style>
+#map .row{display:grid;grid-template-columns:minmax(120px,1.3fr) 2fr 34px minmax(90px,1fr);gap:10px;align-items:center;font-size:.94rem}
+#map .bar{display:grid;grid-template-columns:repeat(5,1fr);gap:3px}
+#map .bar i{height:12px;border-radius:2px;background:var(--line)}#map .bar i.on{background:var(--accent)}
+#map .lv{font-variant-numeric:tabular-nums;font-weight:600}#map .nm{color:var(--muted);font-size:.86rem}
+#map .head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+.linkbtn{background:none;border:0;padding:0;color:var(--accent);text-decoration:underline;font-size:.9rem}
+@media (max-width:520px){#map .row{grid-template-columns:1fr 1fr 30px}#map .nm{display:none}}
+</style>
+<section id="map">
+<div class="head"><h2>Skill map</h2><span><b id="overall">0%</b> overall <button class="linkbtn" id="reset" type="button">Reset my progress</button></span></div>
+<!-- REPLACE: one .row per subskill. data-skill must match the data-skill on that skill's questions. -->
+<div class="fig" id="maprows">
+<div class="row" data-skill="s1"><a href="#m1">First subskill</a><span class="bar"><i></i><i></i><i></i><i></i><i></i></span><span class="lv">0/5</span><span class="nm">not checked</span></div>
+<div class="row" data-skill="s2"><a href="#m2">Second subskill</a><span class="bar"><i></i><i></i><i></i><i></i><i></i></span><span class="lv">0/5</span><span class="nm">not checked</span></div>
+</div>
+<p class="cap">Levels: 0 not checked, 1 heard of it, 2 can follow along, 3 can do with help, 4 independent, 5 can teach it. A level is the share of that skill's questions you got right on the first try, so a second-try answer never raises it. Progress is saved in this browser only.</p>
+</section>
+
+<style>
+.q{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:8px;padding:16px;display:flex;flex-direction:column;gap:12px}
+.q.ok{border-left-color:var(--good)}.q.no{border-left-color:var(--bad)}
+.q .tag{font-size:.76rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.q .opts{display:flex;flex-direction:column;gap:6px}
+.q .opts button{text-align:left;background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:8px 12px}
+.q .opts button:hover:not(:disabled){border-color:var(--accent)}
+.q .opts button.right{background:var(--good-soft);border-color:var(--good)}
+.q .opts button.wrong{background:var(--bad-soft);border-color:var(--bad);text-decoration:line-through}
+.q .opts button:disabled{cursor:default}
+.q .hint{background:var(--accent-soft);border-radius:6px;padding:10px 12px}
+.q .why{border-top:1px dashed var(--line);padding-top:12px;display:flex;flex-direction:column;gap:10px}
+.q .act,.q .grade{display:flex;gap:8px;flex-wrap:wrap}
+.btn{background:var(--accent);color:var(--surface);border:0;border-radius:6px;padding:7px 14px;font-weight:600}
+.btn.alt{background:none;color:var(--ink);border:1px solid var(--line)}
+.q .verdict{font-weight:600}
+.teach{border-left:3px solid var(--key);padding-left:14px;display:flex;flex-direction:column;gap:10px}
+</style>
+
+<section id="diag">
+<h2>Diagnostic</h2>
+<p>REPLACE count questions, easy to hard, one per area. Answer all of them before you read any module. Your misses tell you where to start.</p>
+
+<!-- MULTIPLE-CHOICE QUESTION. data-a is the letter of the correct option. Tags: Predict, Trace, Compute, Apply, Find the flaw, Defend it, Read the diagram. -->
+<div class="q" data-skill="s1" data-a="b"><span class="tag">Predict</span>
+<p>REPLACE: a question the reader answers cold. Show code, a table or a diagram above it when there is one to reason about.</p>
+<div class="opts"><button data-o="a">Plausible wrong answer built on a real misconception</button><button data-o="b">Correct answer</button><button data-o="c">Another plausible wrong answer</button></div>
+<p class="hint" hidden>Narrower question: REPLACE with a smaller question that exposes the contradiction. It must not state the answer.</p>
+<div class="why" hidden><p>REPLACE: the answer first, then the reason in two or three sentences, then the general rule.</p></div></div>
+</section>
+
+<section id="m1">
+<p class="muted">Module 1</p><h2>REPLACE: first subskill</h2>
+
+<!-- Module order: predict question, visual, one or two more questions (trace / find the flaw / apply), optional .teach block for material the reader could not derive, then a write-it question. -->
+
+<figure class="fig">
+<!-- REPLACE: a visual specific to this idea: annotated table, pipeline, SVG diagram, or a small interactive widget. Style it only with the tokens. -->
+<div class="scroll"><table><tr><th>column</th><th>column</th></tr><tr><td>value</td><td>value</td></tr></table></div>
+<figcaption>REPLACE: what the figure shows and the rule to take from it.</figcaption>
+</figure>
+
+<div class="teach"><h3>REPLACE: short teaching block</h3>
+<p>Three or four sentences at most, only for genuinely new material. Follow it at once with a question that uses it.</p></div>
+
+<!-- SELF-GRADED QUESTION. No data-a. -->
+<div class="q self" data-skill="s1"><span class="tag">Write it on paper</span>
+<p>REPLACE: a task to produce, not recognize.</p>
+<div class="act"><button class="btn reveal" type="button">Show model answer</button></div>
+<div class="why" hidden><pre>REPLACE: model answer</pre>
+<p>REPLACE: what to check your answer for, and the common wrong answer.</p>
+<div class="grade"><button class="btn" data-g="1" type="button">I had all of it</button><button class="btn alt" data-g="0" type="button">I missed something</button></div></div></div>
+</section>
+
+<section id="m2">
+<p class="muted">Module 2</p><h2>REPLACE: second subskill</h2>
+<div class="q" data-skill="s2" data-a="a"><span class="tag">Apply</span>
+<p>REPLACE</p>
+<div class="opts"><button data-o="a">Correct</button><button data-o="b">Wrong</button><button data-o="c">Wrong</button></div>
+<p class="hint" hidden>Narrower question: REPLACE</p>
+<div class="why" hidden><p>REPLACE</p></div></div>
+</section>
+
+<section id="final">
+<h2>Final mixed check</h2>
+<p>Do this on a different day from the modules, with nothing open. One question per skill, then one that ties them together.</p>
+<!-- REPLACE: one NEW multiple-choice question per subskill (never a repeat), then one integrative .q.self problem that crosses several subskills. -->
+<p class="cap">Sources: REPLACE with the files or materials the content came from.</p>
+</section>
+</main>
+
+<script>
+/* Engine. Change only KEY (make it unique per site). Add widget code for your visuals below the marked line. */
+(function(){
+var KEY='REPLACE-unique-site-key-v1',state={};
+try{state=JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(e){state={}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){}}
+var qs=[].slice.call(document.querySelectorAll('.q'));
+var names=['not checked','heard of it','can follow along','can do with help','independent','can teach it'];
+function verdict(q,ok,text){
+  var v=q.querySelector('.verdict');
+  if(!v){v=document.createElement('p');v.className='verdict';var w=q.querySelector('.why');w.insertBefore(v,w.firstChild)}
+  v.textContent=text;v.style.color=ok?'var(--good)':'var(--bad)';
+  q.classList.toggle('ok',ok);q.classList.toggle('no',!ok);
+}
+function finishMC(q,ok,firstTry){
+  var a=q.dataset.a;
+  q.querySelectorAll('.opts button').forEach(function(b){b.disabled=true;if(b.dataset.o===a)b.classList.add('right')});
+  q.querySelector('.hint').hidden=true;q.querySelector('.why').hidden=false;
+  verdict(q,firstTry,firstTry?'Correct on the first try.':(ok?'Correct on the second try. This does not raise your level.':'Not this time. Read why, then expect it again in the final check.'));
+}
+function renderMap(){
+  var tot={},got={},allT=0,allG=0;
+  qs.forEach(function(q,i){var s=q.dataset.skill;tot[s]=(tot[s]||0)+1;if(state[i]===1)got[s]=(got[s]||0)+1});
+  document.querySelectorAll('#maprows .row').forEach(function(r){
+    var s=r.dataset.skill,t=tot[s]||1,g=got[s]||0,lv=Math.round(5*g/t);allT+=t;allG+=g;
+    r.querySelectorAll('.bar i').forEach(function(b,j){b.classList.toggle('on',j<lv)});
+    r.querySelector('.lv').textContent=lv+'/5';r.querySelector('.nm').textContent=names[lv];
+  });
+  document.getElementById('overall').textContent=Math.round(100*allG/(allT||1))+'%';
+}
+var MISS='Marked as a miss. Redo it from memory tomorrow.';
+qs.forEach(function(q,i){
+  if(q.classList.contains('self')){
+    var why=q.querySelector('.why');
+    q.querySelector('.reveal').addEventListener('click',function(){why.hidden=false;this.hidden=true});
+    q.querySelectorAll('.grade button').forEach(function(b){b.addEventListener('click',function(){
+      state[i]=+b.dataset.g;save();verdict(q,state[i]===1,state[i]===1?'Marked as correct.':MISS);renderMap();
+    })});
+    if(i in state){why.hidden=false;q.querySelector('.reveal').hidden=true;verdict(q,state[i]===1,state[i]===1?'Marked as correct.':MISS)}
+    return;
+  }
+  var tries=0;
+  q.querySelectorAll('.opts button').forEach(function(b){b.addEventListener('click',function(){
+    tries++;
+    var ok=b.dataset.o===q.dataset.a;
+    if(ok){state[i]=tries===1?1:0;save();finishMC(q,true,tries===1);renderMap();return}
+    b.classList.add('wrong');b.disabled=true;
+    if(tries===1){q.querySelector('.hint').hidden=false;q.classList.add('no')}
+    else{state[i]=0;save();finishMC(q,false,false);renderMap()}
+  })});
+  if(i in state)finishMC(q,true,state[i]===1);
+});
+renderMap();
+document.getElementById('reset').addEventListener('click',function(){state={};save();try{location.reload()}catch(e){}});
+document.querySelectorAll('a[href^="#"]').forEach(function(a){a.addEventListener('click',function(e){
+  var t=document.getElementById(a.getAttribute('href').slice(1));if(t){e.preventDefault();t.scrollIntoView({behavior:'smooth',block:'start'})}
+})});
+
+/* ---- widget code for this site's interactive visuals goes below ---- */
+})();
+</script>
+</body>
+</html>
