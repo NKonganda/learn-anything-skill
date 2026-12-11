@@ -1,6 +1,8 @@
-# paper-handout-study-site
+# Learn Anything skill
 
 A Claude skill that builds a question-first study guide website from notes, slides, a syllabus or just a topic name.
+
+This skill is based on Jane Street's skill, adapted to produce a full study site in a fixed theme.
 
 The page it produces is one self-contained HTML file in a warm cream "paper handout" theme, with:
 
@@ -15,9 +17,9 @@ The skill also renames the chat to the topic name, so study sessions are easy to
 ## Layout
 
 ```
-.claude-plugin/plugin.json                         plugin manifest
-skills/paper-handout-study-site/SKILL.md           the skill
-skills/paper-handout-study-site/assets/template.html   theme, components and question engine
+.claude-plugin/plugin.json                 plugin manifest
+skills/learn-anything/SKILL.md             the skill
+skills/learn-anything/assets/template.html theme, components and question engine
 ```
 
 ## Install
@@ -25,14 +27,14 @@ skills/paper-handout-study-site/assets/template.html   theme, components and que
 As a personal skill in Claude Code:
 
 ```bash
-git clone https://github.com/NKonganda/paper-handout-study-site.git
-cp -R paper-handout-study-site/skills/paper-handout-study-site ~/.claude/skills/
+git clone https://github.com/NKonganda/learn-anything-skill.git
+cp -R learn-anything-skill/skills/learn-anything ~/.claude/skills/
 ```
 
 Or load the whole repo as a plugin for one session:
 
 ```bash
-claude --plugin-dir ./paper-handout-study-site
+claude --plugin-dir ./learn-anything-skill
 ```
 
 ## Use

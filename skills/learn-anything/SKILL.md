@@ -1,9 +1,9 @@
 ---
-name: paper-handout-study-site
+name: learn-anything
 description: Build a question-first study guide website (diagnostic, skill map, hint-then-explain question cards, visuals, final mixed check) in the warm cream "paper handout" theme. Use when the user asks for a study guide site, learning or concept website, exam prep site, or a "teach me" page from notes, slides, a syllabus or a topic.
 ---
 
-# Paper handout study site
+# Learn Anything
 
 Build one self-contained HTML page that teaches a topic by asking before telling, in a fixed warm cream theme. Start from `assets/template.html`. It holds the theme, every component and the question engine. You supply the content and the visuals.
 
